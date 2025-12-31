@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipStrike Shop</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; }
+        header { background-color: #0077cc; color: white; padding: 15px 20px; text-align: center; }
+        nav { margin: 10px 0; text-align: center; }
+        nav a { margin: 0 15px; text-decoration: none; color: #0077cc; font-weight: bold; }
+        nav a:hover { color: #004a80; }
+        .container { width: 90%; max-width: 1200px; margin: 20px auto; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .product { background-color: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .product h3 { margin: 10px 0; }
+        .product p { color: #666; margin: 5px 0; }
+        .product button { margin-top: 10px; padding: 10px 15px; border: none; border-radius: 5px; background-color: #0077cc; color: white; cursor: pointer; font-weight: bold; }
+        .product button:hover { background-color: #004a80; }
+        footer { text-align: center; padding: 20px; margin-top: 30px; background-color: #eee; }
+        .download-btn { display: inline-block; margin-top: 20px; padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+        .download-btn:hover { background-color: #1c7430; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ShipStrike Shop</h1>
+        <p>Currency: Taka, Euro, USD</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container" id="products">
+        <h2>Our Products</h2>
+        <div class="products">
+            <div class="product">
+                <h3>Portable Vacuum Cleaner</h3>
+                <p>Price: 1500 Taka / 15 USD / 14 Euro</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product">
+                <h3>Windshield Wiper Blades</h3>
+                <p>Price: 500 Taka / 5 USD / 4.5 Euro</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product">
+                <h3>Cleaning Gels</h3>
+                <p>Price: 300 Taka / 3 USD / 2.7 Euro</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product">
+                <h3>Microfiber Cleaning Cloths</h3>
+                <p>Price: 200 Taka / 2 USD / 1.8 Euro</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Download button -->
+        <a id="download-link" class="download-btn" href="#">Download this website</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ShipStrike Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Add to Cart button action
+        const buttons = document.querySelectorAll('.product button');
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Product added to cart!');
+            });
+        });
+
+        // Download website functionality
+        const downloadLink = document.getElementById('download-link');
+        downloadLink.addEventListener('click', () => {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'shipstrike.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
